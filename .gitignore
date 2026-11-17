@@ -1,0 +1,21 @@
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+.sites-runtime/
+AUDIT.md
+coverage/
+*.pem
+*.key
+*.p12
+*.pfx
+.DS_Store
+netlify-dist/
+
+# Built output (regenerate using npm run build)
+dist/
+
+.netlify/
+*.dump
+*.sql.gz

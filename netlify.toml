@@ -1,0 +1,11 @@
+# Publish only compiled React assets; Netlify bundles functions from source separately.
+[build]
+  command = "npm run build"
+  publish = "netlify-dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
