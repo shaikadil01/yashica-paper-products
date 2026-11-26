@@ -1,8 +1,11 @@
 import {useState,useRef,useEffect} from 'react';
 import {ArrowRight,ArrowUpRight,Check,Mail,Phone,MapPin} from 'lucide-react';
-import {company} from './data.js';
+import {company,products} from './data.js';
 import {validateEnquiry,createEmail} from './enquiry.js';
 
+const uploadEnabled=import.meta.env.VITE_RFQ_UPLOAD_ENABLED==='true';
+const maxAttachment=2*1024*1024;
+const allowedAttachment=['application/pdf','image/png','image/jpeg'];
 const siteKey=(import.meta.env.VITE_TURNSTILE_SITE_KEY||'').trim(); // PUBLIC key only, not the secret.
 
 function Turnstile({onToken,resetRef}){
@@ -38,22 +41,32 @@ function Turnstile({onToken,resetRef}){
 
 export default function Enquiry({requested,onPrivacy}){
   const form=useRef(null),resetCaptcha=useRef(null);
+  const [category,setCategory]=useState(''),[attachmentStatus,setAttachmentStatus]=useState('');
+  const chosen=products.find(p=>p.id===category);
   const [errors,setErrors]=useState({}),[token,setToken]=useState(''),[busy,setBusy]=useState(false),
     [sent,setSent]=useState(null),[notice,setNotice]=useState(''),[draft,setDraft]=useState(null),[copy,setCopy]=useState('');
   useEffect(()=>{if(requested && form.current){
-    form.current.elements.message.value=`I would like a quote for ${requested.name.toLowerCase()}.\n${requested.configuration||'Size: '}\nQuantity: \nDelivery location: `;
+    setCategory(products.find(p=>p.name===requested.name)?.id||'');
+    form.current.elements.message.value=requested.configuration||`I would like a quote for ${requested.name.toLowerCase()}.`;
     setDraft(null);setSent(null);form.current.elements.message.focus({preventScroll:true});
   }},[requested]);
   function getData(){const f=new FormData(form.current);return {
-    name:f.get('name'),email:f.get('email'),company:f.get('company'),message:f.get('message'),
+    name:f.get('name'),email:f.get('email'),company:f.get('company'),message:composeRequirement(f,chosen),
     adult:f.get('adult')==='on',consent:f.get('consent')==='on'
   }}
+  function composeRequirement(f,p){
+    const variant=p?.variants.find(v=>v.id===f.get('rfqSize'));
+    const parts=[p&&'Product: '+p.name,variant&&'Capacity: '+variant.label,f.get('rfqQuantity')&&'Quantity: '+f.get('rfqQuantity'),f.get('rfqDelivery')&&'Delivery: '+f.get('rfqDelivery'),f.get('rfqPhone')&&'Phone: '+f.get('rfqPhone'),f.get('message')].filter(Boolean);
+    return parts.join('\n');
+  }
   function check(data){const issues=validateEnquiry(data);setErrors(issues);if(Object.keys(issues).length){
     form.current.elements[Object.keys(issues)[0]].focus();return false;
   }return true;}
   async function submit(e){
     e.preventDefault();if(busy)return;
-    const data=getData();setSent(null);setDraft(null);setNotice('');
+    const data=getData();setSent(null);setDraft(null);setNotice('');setAttachmentStatus('');
+    const file=uploadEnabled?form.current.elements.attachment?.files?.[0]:null;
+    if(file&&(!allowedAttachment.includes(file.type)||file.size>maxAttachment||!file.size)){setNotice('Choose one PDF, PNG or JPG file, up to 2 MB.');return;}
     if(!check(data))return;
     if(!siteKey){setNotice('The online form is not configured yet. Use the email option below.');return;}
     if(!token){setNotice('Please complete the verification above.');return;}
@@ -71,11 +84,18 @@ export default function Enquiry({requested,onPrivacy}){
         return;
       }
       setSent(result.reference || 'received');
-      form.current.reset();setErrors({});
+      if(file){
+        if(!result.uploadGrant){setAttachmentStatus('Your quote was saved, but online attachments are unavailable. Email the file separately with your reference.');}
+        else{try{
+          const upload=await fetch('/api/rfq-attachment',{method:'POST',headers:{'Content-Type':file.type,Authorization:'Bearer '+result.uploadGrant},body:file,credentials:'omit',cache:'no-store',signal:AbortSignal.timeout(45000)});
+          setAttachmentStatus(upload.status===201?'Artwork received securely.':'Quote saved; attachment was not confirmed. Contact us by email with your reference. Do not resubmit the quote.');
+        }catch{setAttachmentStatus('Quote saved; attachment was not confirmed. Contact us with your reference before retrying.');}}
+      }
+      form.current.reset();setCategory('');setErrors({});
     } catch {setNotice('We could not confirm that your enquiry was saved. Check before submitting again, or contact us by email.');}
     finally {setBusy(false);resetCaptcha.current?.();setToken('');}
   }
-  function prepareEmail(){const data=getData();setSent(null);setNotice('');if(!check(data))return;setDraft(createEmail(data));}
+  function prepareEmail(){if(busy)return;const data=getData();setSent(null);setNotice('');if(!check(data))return;setDraft(createEmail(data));}
   const error=n=>errors[n]&&<span className="error" id={n+'-error'}>{errors[n]}</span>;
   return <section className="enquire wrap" id="enquire">
     <div className="contact-copy"><h2>A good cup<br/>starts with<br/><em>a conversation.</em></h2>
@@ -86,22 +106,24 @@ export default function Enquiry({requested,onPrivacy}){
       <a href={company.map} target="_blank" rel="noopener noreferrer"><MapPin size={18}/><span>{company.address}<br/><u>Get directions ↗</u></span></a>
     </div>
     <form ref={form} onSubmit={submit} onChange={()=>{setDraft(null);setCopy('')}} noValidate>
-      <span className="eyebrow">ENQUIRIES · 18+</span><h3>What’s on your mind?</h3>
-      <p className="form-note">Send your requirement securely to our team. Submitted details are stored in our enquiry database.</p>
+      <span className="eyebrow">ENQUIRIES · 18+</span><h3>Request a Quote</h3>
+      <p className="form-note">Share your specifications for a quotation. Submitted details are stored in our enquiry database.</p>
       <div className="field-row">{[['name','Your name',80,'name'],['company','Company (optional)',100,'organization']].map(([n,l,max,ac])=><label key={n}>{l}
         <input name={n} maxLength={max} autoComplete={ac} required={n==='name'} aria-invalid={!!errors[n]} aria-describedby={errors[n]?n+'-error':undefined}/>{error(n)}</label>)}</div>
       <label>Email address<input type="email" name="email" maxLength="160" required autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email?'email-error':undefined}/>{error('email')}</label>
-      <label>Your requirement<textarea name="message" rows="4" maxLength="800" required placeholder="Cup type, size, quantity, delivery location…" aria-invalid={!!errors.message} aria-describedby={errors.message?'message-error':undefined}/>{error('message')}</label>
+      <div className="rfq-fields"><div className="field-row"><label>Product category<select name="rfqCategory" value={category} onChange={e=>setCategory(e.target.value)}><option value="">Select if known</option>{products.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select></label><label>Cup capacity<select name="rfqSize" key={category} disabled={!chosen}><option value="">Select if known</option>{chosen?.variants.map(v=><option key={v.id} value={v.id}>{v.label}</option>)}</select></label></div><div className="field-row"><label>Quantity (cups)<input name="rfqQuantity" type="text" inputMode="numeric" maxLength={18} placeholder="e.g. 10000"/></label><label>Delivery location<input name="rfqDelivery" maxLength={80} placeholder="City / PIN code"/></label></div><label>Phone (optional)<input name="rfqPhone" type="tel" maxLength={25} autoComplete="tel"/></label></div>
+      <label>Additional requirements<textarea name="message" rows="4" maxLength="550" placeholder="Print artwork, material, special requirements…" aria-invalid={!!errors.message} aria-describedby={errors.message?'message-error':undefined}/>{error('message')}</label>
+      <div className="rfq-attachment">{uploadEnabled?<><label>Artwork or specification (optional)<input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"/></label><p>One PDF, PNG or JPG up to 2 MB. The file is scanned and saved privately only after your enquiry is saved. Do not include ID documents or sensitive personal information.</p></>:<><strong>Have artwork or drawings?</strong><p>Prepare an email draft below, then attach the file in your email app. Online attachments are not enabled yet.</p></>}</div>
       <label className="form-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label>
       <label className="check"><input type="checkbox" name="adult" required aria-describedby={errors.adult?'adult-error':undefined}/><span>I confirm I am 18 years or older.</span></label>{error('adult')}
-      <label className="check"><input type="checkbox" name="consent" required aria-describedby={errors.consent?'consent-error':undefined}/><span>I agree to have Yashica store my details in Neon to respond to this enquiry. <button type="button" className="inline-link" onClick={onPrivacy}>Privacy notice</button></span></label>{error('consent')}
+      <label className="check"><input type="checkbox" name="consent" required aria-describedby={errors.consent?'consent-error':undefined}/><span>I agree to have Yashica process and store my enquiry details and any selected artwork to respond to my request. <button type="button" className="inline-link" onClick={onPrivacy}>Privacy notice</button></span></label>{error('consent')}
       <Turnstile onToken={setToken} resetRef={resetCaptcha}/>
-      <button type="submit" className="button navy" disabled={busy||!siteKey}>{busy?'Sending enquiry…':'Send Enquiry'} <ArrowRight size={18}/></button>
+      <button type="submit" className="button navy" disabled={busy||!siteKey}>{busy?'Sending enquiry…':'Request a Quote'} <ArrowRight size={18}/></button>
       {notice&&<p className="form-error-status" role="alert">{notice}</p>}
-      {sent&&<div className="email-ready" role="status"><strong><Check size={17}/> Enquiry received successfully.</strong><p>Thank you! Your details were saved. Our team can follow up using the contact information provided.</p>{sent!=='received'&&<span>Reference: {sent}</span>}</div>}
+      {sent&&<div className="email-ready" role="status"><strong><Check size={17}/> Enquiry received successfully.</strong><p>Thank you! Your details were saved. Our team can follow up using the contact information provided.</p>{sent!=='received'&&<span>Reference: {sent}</span>}{attachmentStatus&&<p role="status">{attachmentStatus}</p>}</div>}
       <button type="button" className="inline-link enquiry-email-backup" onClick={prepareEmail}>Prefer email? Prepare an email draft ↗</button>
       {draft&&<div className="email-ready" role="status"><strong><Check size={17}/> Your email draft is ready.</strong>
-        <p>No email has been sent yet. Open your email app and press Send.</p>
+        <p>No email has been sent yet. Open your email app, attach your artwork or specifications if needed, and press Send.</p>
         <a className="button white" href={draft.url}>Open email app <ArrowUpRight size={17}/></a>
         <button type="button" className="inline-link" onClick={async()=>{try{await navigator.clipboard.writeText(draft.body);setCopy('Copied — paste into your email app.')}catch{setCopy('Copy is unavailable. Select the text below.')}}}>Copy enquiry text instead</button>
         <span>{copy}</span><details><summary>Preview email text</summary><pre>{draft.body}</pre></details>

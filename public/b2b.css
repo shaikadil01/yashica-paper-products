@@ -1,0 +1,118 @@
+/* Page content only: header and footer use the homepage stylesheet. */
+main.b2b-main{color-scheme:light;--green:#153e2d;--lime:#d4ed8b;--paper:#f5f2e8;--ink:#17372a;--muted:#59675a}
+main.b2b-main{margin:0;font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:#fcfbf6;color:var(--ink)}
+main.b2b-main a{color:inherit}
+main.b2b-main img{display:block;max-width:100%}
+main.b2b-main .wrap{max-width:1200px;margin:auto;padding-inline:32px}
+main.b2b-main .btn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;padding:12px 21px;background:var(--lime);color:var(--green);font-weight:700;font-size:14px;text-decoration:none;white-space:nowrap}
+main.b2b-main .mast{background:var(--green);color:var(--paper)}
+main.b2b-main .mast-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-block:62px}
+main.b2b-main .eyebrow{text-transform:uppercase;letter-spacing:.15em;font-size:12px;font-weight:700;color:#d4ed8b}
+main.b2b-main h1{font-size:clamp(37px,5.2vw,68px);line-height:1.03;letter-spacing:-.045em;margin:16px 0 23px;font-weight:650}
+main.b2b-main h2{font-size:clamp(26px,3vw,39px);letter-spacing:-.035em;line-height:1.14;margin:0 0 19px}
+main.b2b-main h3{font-size:21px;letter-spacing:-.025em;line-height:1.3;margin:0 0 12px}
+main.b2b-main p{margin:0 0 16px}
+main.b2b-main .mast p{font-size:18px;max-width:620px;color:#e0e9d7}
+main.b2b-main .mast figure{margin:0}
+main.b2b-main .mast img{width:100%;height:310px;object-fit:cover;border-radius:15px}
+main.b2b-main .mast figcaption{color:#d9e4d4;font-size:12px;margin-top:7px}
+main.b2b-main .content{padding-block:48px 60px}
+main.b2b-main .content section+section{margin-top:48px}
+main.b2b-main .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+main.b2b-main .grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+main.b2b-main .card{border:1px solid #dce2d5;background:white;border-radius:14px;padding:24px;overflow:hidden}
+main.b2b-main .card img{aspect-ratio:4/3;object-fit:cover;width:100%;border-radius:8px;margin:0 0 15px}
+main.b2b-main .card p{font-size:15px;color:var(--muted)}
+main.b2b-main .card .spec{color:var(--green);font-weight:700}
+main.b2b-main .textlink{font-weight:700;text-underline-offset:4px}
+main.b2b-main .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+main.b2b-main .metrics div{padding:22px;background:#eaf0dc;border-radius:10px;display:flex;flex-direction:column}
+main.b2b-main .metrics strong{font-size:clamp(22px,3vw,34px);line-height:1.1;letter-spacing:-.035em}
+main.b2b-main .metrics span{font-size:13px;margin-top:10px}
+main.b2b-main .note{background:#f0ede1;border-left:3px solid #8ca360;padding:15px 18px;margin-top:22px;color:#505e50;font-size:13px}
+main.b2b-main .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+main.b2b-main .gallery figure{margin:0;background:white;border:1px solid #e0e4da;border-radius:12px;overflow:hidden}
+main.b2b-main .gallery img{width:100%;aspect-ratio:4/3;object-fit:cover}
+main.b2b-main .gallery figcaption{padding:12px 15px;font-weight:600;font-size:14px}
+main.b2b-main .client-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+main.b2b-main .client-list span{padding:12px 15px;background:#edf1e5;border-radius:6px}
+main.b2b-main .table-wrap{overflow-x:auto;margin:24px 0}
+main.b2b-main table{width:100%;border-collapse:collapse;background:white}
+main.b2b-main caption{text-align:left;font-size:13px;margin-bottom:8px;color:var(--muted)}
+main.b2b-main th,main.b2b-main td{padding:13px 18px;border-bottom:1px solid #e1e6da;text-align:left}
+main.b2b-main th{background:#e9efdc}
+main.b2b-main .closing{margin-top:48px;padding:30px;border-radius:14px;background:#e6eddb;display:flex;align-items:center;justify-content:space-between;gap:24px}
+main.b2b-main .closing h2{font-size:28px;margin:0 0 8px}
+main.b2b-main .closing p{margin:0}
+main.b2b-main .closing .btn,main.b2b-main .card .btn{background:var(--green);color:white}
+main.b2b-main a:focus-visible{outline:3px solid #a6c444;outline-offset:4px}
+@media(max-width:1000px){main.b2b-main .grid.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+main.b2b-main .metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:650px){main.b2b-main .wrap{padding-inline:18px}
+main.b2b-main .mast-grid,main.b2b-main .grid.two,main.b2b-main .gallery{grid-template-columns:1fr}
+main.b2b-main .mast-grid{gap:22px;padding-block:38px}
+main.b2b-main .mast img{height:230px}
+main.b2b-main .grid.product-grid,main.b2b-main .metrics,main.b2b-main .client-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+main.b2b-main .card{padding:16px}
+main.b2b-main .grid:not(.product-grid):not(.two){grid-template-columns:1fr}
+main.b2b-main .closing{align-items:start;flex-direction:column}
+main.b2b-main .content{padding-block:30px}}
+@media(max-width:370px){main.b2b-main .grid.product-grid,main.b2b-main .metrics,main.b2b-main .client-list{grid-template-columns:1fr}
+main.b2b-main .btn{white-space:normal}}
+
+main.b2b-main {padding-top:74px;min-width:0;font-family:'Jost',Arial,sans-serif;}
+main.b2b-main .wrap {width:100%;max-width:1200px;}
+main.b2b-main a.textlink {text-decoration:underline;}
+main.b2b-main .legal-content{max-width:850px;padding-block:55px 70px;}
+main.b2b-main .legal-content h1{font-size:clamp(36px,5vw,55px);margin-bottom:24px;}
+main.b2b-main .legal-content a:not(.btn){text-decoration:underline;}
+@media(max-width:760px){main.b2b-main{padding-top:64px;}}
+
+/* 2026 update: editorial sections, process rails and certificate showcase */
+main.b2b-main .section-kicker{display:inline-block;text-transform:uppercase;letter-spacing:.16em;font-size:11px;font-weight:700;color:#59745e;margin-bottom:12px}
+main.b2b-main .metric-band,main.b2b-main .docs-index{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+main.b2b-main .metric-band div,main.b2b-main .docs-index article{padding:22px 18px;background:#eef3e4;border:1px solid #e1e8d7;border-radius:16px;display:flex;flex-direction:column;justify-content:center;min-height:120px}
+main.b2b-main .metric-band strong,main.b2b-main .docs-index strong{font-size:clamp(24px,3vw,38px);line-height:1;letter-spacing:-.04em;color:#153e2d}
+main.b2b-main .metric-band span,main.b2b-main .docs-index span{font-size:13px;color:#5a675c;margin-top:10px}
+main.b2b-main .editorial-split{display:grid;grid-template-columns:minmax(0,.96fr) minmax(0,1.04fr);gap:28px;align-items:center}
+main.b2b-main .editorial-split.reverse figure{order:2}
+main.b2b-main .editorial-split.reverse>div{order:1}
+main.b2b-main .editorial-split figure{margin:0;overflow:hidden;border-radius:22px;background:white;box-shadow:0 20px 40px #17301210}
+main.b2b-main .editorial-split img{width:100%;height:100%;min-height:320px;object-fit:cover}
+main.b2b-main .bullet-list{display:grid;gap:10px;margin:18px 0 0;padding-left:18px;color:#435448}
+main.b2b-main .bullet-list.compact{gap:8px}
+main.b2b-main .bullet-list li{padding-left:2px}
+main.b2b-main .process-rail{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:24px;align-items:start}
+main.b2b-main .process-copy p:last-child{color:#5f6c62;max-width:420px}
+main.b2b-main .process-steps{display:grid;gap:14px}
+main.b2b-main .process-steps article,main.b2b-main .story-list article{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:start;padding:22px;background:white;border:1px solid #e1e6d9;border-radius:18px;box-shadow:0 14px 30px #17301208}
+main.b2b-main .process-steps span,main.b2b-main .story-list span{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:#153e2d;color:#f5f2e8;font-weight:700;letter-spacing:.08em}
+main.b2b-main .process-steps h3,main.b2b-main .story-list h3{margin-bottom:8px}
+main.b2b-main .process-steps p,main.b2b-main .story-list p{margin:0;color:#5a675c}
+main.b2b-main .visual-grid{display:grid;gap:18px}
+main.b2b-main .visual-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))}
+main.b2b-main .visual-grid figure{margin:0;overflow:hidden;background:white;border:1px solid #e2e6dc;border-radius:18px}
+main.b2b-main .visual-grid img{width:100%;height:100%;aspect-ratio:4/3;object-fit:cover}
+main.b2b-main .visual-grid figcaption{padding:12px 15px;font-weight:600;font-size:14px}
+main.b2b-main .compare-band{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+main.b2b-main .compare-band>div{padding:28px;background:#fffef8;border:1px solid #e2e6dc;border-radius:22px;box-shadow:0 14px 32px #17301208}
+main.b2b-main .story-list{display:grid;gap:14px}
+main.b2b-main .certificate-showcase{display:grid;gap:22px}
+main.b2b-main .certificate-entry{display:grid;grid-template-columns:minmax(0,.95fr) minmax(320px,.95fr);gap:24px;align-items:center;padding:24px;background:#fffef8;border:1px solid #e2e6dc;border-radius:24px;box-shadow:0 18px 36px #17301210}
+main.b2b-main .certificate-entry.reverse .certificate-copy{order:2}
+main.b2b-main .certificate-entry.reverse figure{order:1}
+main.b2b-main .certificate-entry figure{margin:0;overflow:hidden;border-radius:18px;background:#f8f7f1;border:1px solid #e6e6da}
+main.b2b-main .certificate-entry img{width:100%;height:auto;max-height:620px;object-fit:contain;background:#f8f7f1}
+main.b2b-main .certificate-copy h2{margin-bottom:14px}
+main.b2b-main .certificate-copy p{color:#55645a}
+main.b2b-main .doc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+main.b2b-main .doc-actions .btn{background:#153e2d;color:#fff}
+@media(max-width:1100px){
+  main.b2b-main .metric-band{grid-template-columns:repeat(3,minmax(0,1fr))}
+  main.b2b-main .process-rail{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  main.b2b-main .metric-band,main.b2b-main .docs-index,main.b2b-main .compare-band,main.b2b-main .visual-grid-three,main.b2b-main .editorial-split,main.b2b-main .certificate-entry{grid-template-columns:1fr}
+  main.b2b-main .certificate-entry.reverse .certificate-copy,main.b2b-main .certificate-entry.reverse figure,main.b2b-main .editorial-split.reverse figure,main.b2b-main .editorial-split.reverse>div{order:initial}
+  main.b2b-main .process-steps article,main.b2b-main .story-list article{grid-template-columns:52px 1fr}
+}

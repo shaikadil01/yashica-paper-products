@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "vite build && node scripts/package-worker.mjs && node scripts/package-netlify.mjs && node scripts/security-check.mjs",
+    "build": "node scripts/generate-b2b.mjs && vite build && node scripts/package-worker.mjs && node scripts/package-netlify.mjs && node scripts/security-check.mjs",
     "test": "node --test tests/*.test.mjs && node scripts/security-check.mjs",
     "check:security": "node scripts/security-check.mjs",
     "db:check": "node scripts/check-neon.mjs"

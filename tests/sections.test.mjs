@@ -10,8 +10,8 @@ test('visible About Us and Customers sections exist with anchor navigation',()=>
   assert.match(main,/import Customers from '\.\/Customers\.jsx'/);
   assert.match(main,/<About\/>/);
   assert.match(main,/<Customers\/>/);
-  assert.match(main,/href="#about"/);
-  assert.match(main,/href="#customers"/);
+  assert.match(read('src/SiteShell.js'),/\/#about/);
+  assert.match(read('src/SiteShell.js'),/\/#customers/);
   assert.match(read('src/About.jsx'),/id="about"/);
   assert.match(read('src/Customers.jsx'),/id="customers"/);
 });

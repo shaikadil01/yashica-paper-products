@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+Sitemap: https://yashica-paper-products.netlify.app/sitemap.xml
