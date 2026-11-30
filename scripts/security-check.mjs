@@ -19,7 +19,7 @@ function walk(dir) {
     else if (ent.isFile() && /\.(?:jsx?|mjs|html|json|css|txt)$/.test(file)) {
       const value=fs.readFileSync(file,'utf8');
       // Scripts legitimately mention dangerous patterns as tests - apply only to UI code.
-      if (key.startsWith('src/')) assert.ok(!unsafeClientApis.test(value),`Unsafe client API: ${key}`);
+      if (key.startsWith('src/') || key==='public/admin-panel.js') assert.ok(!unsafeClientApis.test(value),`Unsafe client API: ${key}`);
       assert.ok(!obviousSecret.test(value),`Possible hard-coded secret: ${key}`);
       verified++;
     }

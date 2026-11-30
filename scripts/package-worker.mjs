@@ -59,6 +59,8 @@ const publicDocuments = new Set([
 
   // Certificates page
   '/certificates.html',
+  '/admin-panel.js',
+  '/admin-panel.css',
 
   // Dolphin certificate
   '/certificates/dolphin-food-grade.pdf',
