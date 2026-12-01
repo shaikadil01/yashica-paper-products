@@ -58,7 +58,6 @@ export function Footer({product='',onContact,onLegal}={}){
       h('div',{className:'footer-column footer-contacts'},h('h3',null,'Management & Enquiries'),h('strong',null,company.proprietor),
         h('span',{className:'footer-role'},'Proprietor · 2024 company profile'),
         h('a',{href:'tel:'+company.phone},icon(Phone,13),company.phone.replace('+91','+91 ')),
-        h('a',{href:'tel:'+company.office},icon(Phone,13),company.office.replace('+91','+91 ')),
         h('a',{className:'footer-email',href:'mailto:'+company.email},icon(Mail,13),company.email))),
     h('div',{className:'footer-wordmark','aria-hidden':true},h('span',null,'YASHICA'),h('span',null,'PAPER PRODUCTS')),
     h('div',{className:'footer-bottom'},h('span',null,'© '+new Date().getFullYear()+' '+company.name+'. All rights reserved.'),
