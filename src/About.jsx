@@ -7,7 +7,7 @@ export default function About() {
       <p className="section-kicker">ABOUT US <span aria-hidden="true"/></p>
       <h2 id="about-title">Paper cups, <em>made with purpose.</em></h2>
       <p>Based in Bengaluru since {company.established}, Yashica Paper Products manufactures disposable paper cups for hot and cold beverages.</p>
-      <p>Our range covers plain, custom-printed, multicolour and ripple cups for cafés, offices, events, distributors and bulk buyers.</p>
+      <p>Our range covers hot and cold beverage cups, takeaway cups and ice cream paper cups.</p>
       <div className="about-fact-rail" aria-label="Company highlights">
         <div><CalendarDays size={18} strokeWidth={1.8}/><span><strong>Since 2010</strong> Established in Bengaluru</span></div>
         <div><Factory size={18} strokeWidth={1.8}/><span><strong>10 automatic machines</strong> As listed in the 2024 profile</span></div>

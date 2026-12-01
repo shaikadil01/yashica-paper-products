@@ -38,7 +38,7 @@ export default function Customizer({onRequest}) {
     <div className="studio-copy" data-scroll>
       <span className="studio-kicker">YOUR CUP, YOUR WAY</span>
       <h2 id="studio-heading">Customize<br/><em>Your Cup Here</em></h2>
-      <p>Pick a style, choose a size and preview your cup.</p>
+      <p>Preview artwork using the 2024 reference cup styles. Confirm current sizes with our team.</p>
       <button type="button" className="studio-enquire" onClick={requestSample}>
         Enquire about this design <ArrowRight size={15}/>
       </button>

@@ -30,7 +30,6 @@ export default function Customers() {
           <ClientMark index={index}/>
         </div>)}
       </div>
-      <p className="customers-source">Names are taken from the {company.profileAsOf} company profile and are not a confirmation of present-day contracts. Marks are illustrative wordmarks; brand names belong to their respective owners.</p>
     </div>
   </section>;
 }

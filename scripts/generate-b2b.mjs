@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {createElement} from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {Header,Footer} from '../src/SiteShell.js';
-import {company,products,clients} from '../src/data.js';
+import {company,products,clients,currentProducts} from '../src/data.js';
 
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const site='https://yashica-paper-products.netlify.app';
@@ -29,10 +29,10 @@ function page(path,title,desc,eyebrow,heading,lead,body,photo){
 const sample={plain:'sample-plain',printed:'sample-brand',ripple:'sample-ripple',multicolour:'sample-colour'};
 const table=p=>`<div class="table-wrap"><table><caption>${esc(p.name)} — September 2024 profile</caption><thead><tr><th scope="col">Capacity</th><th scope="col">Paper specification</th></tr></thead><tbody>${p.variants.map(v=>`<tr><td>${esc(v.label)}</td><td>${esc(v.gsm)}</td></tr>`).join('')}</tbody></table></div>`;
 
-page('/products.html','Paper cup products in Bengaluru','Plain, printed, multicolour and ripple paper cups with capacity and GSM specifications.','Product catalogue','The right cup for your requirement.','Explore four product families, with detailed paper specifications and options for custom printing.',`<div class="grid product-grid">${products.map(p=>card(p.name,`${img(sample[p.id],p.name+' sample')}<p>${esc(p.description)}</p><p class="spec">${esc(p.sizeSummary)}</p>${link('/products/'+p.id+'.html','View specifications →','textlink')}`)).join('')}</div><p class="note">The profile lists 200 ml plain and 210 ml branded cups separately. All listed sizes and GSM values are from its detailed product pages, not a current inventory or dimensional tolerance guarantee.</p>`,'sample-colour');
+page('/products.html','Paper cup products in Bengaluru','Hot and cold beverage, takeaway and ice cream paper cups.','Product catalogue','The right cup for your requirement.','Explore our current three product categories.',`<div class="grid three">${currentProducts.map(p=>card(p.name,`<p>${esc(p.description)}</p><p class="spec">${esc(p.sizeSummary)}</p><p>${esc(p.hint)}</p>${quote(p.id)}`)).join('')}</div><section><h2>2024 technical references</h2><p>Archived specifications may differ from the current product range. Confirm current specifications on enquiry.</p><div class="grid two">${products.map(p=>card(p.name,link('/products/'+p.id+'.html','View 2024 reference →','textlink'))).join('')}</div></section>`);
 
 for(const p of products){
-  page('/products/'+p.id+'.html',p.name+' manufacturer in Bengaluru',p.description,'Product specifications',p.name,p.description,`<section><h2>Technical specifications</h2><p>${esc(p.material)}</p>${table(p)}<p class="note">Dimensional tolerances, minimum order quantity, price, packaging and lead time are confirmed during quotation. Product photograph is an example, not a guarantee of the final design.</p>${quote(p.id)} ${link('/resources.html','Download specification guide →','textlink')}</section>`,sample[p.id]);
+  page('/products/'+p.id+'.html',p.name+' — 2024 technical reference',p.description,'2024 technical reference',p.name,'Historical September 2024 specifications; confirm current availability before ordering.',`<section><h2>Technical specifications</h2><p>${esc(p.material)}</p>${table(p)}<p class="note">Dimensional tolerances, minimum order quantity, price, packaging and lead time are confirmed during quotation. Product photograph is an example, not a guarantee of the final design.</p>${quote(p.id)} ${link('/resources.html','Download specification guide →','textlink')}</section>`,sample[p.id]);
 }
 
 page('/capabilities.html','Capabilities & products','Manufacturing profile, materials, cup categories and business-facing production information for Yashica Paper Products.','Capabilities & products','Specifications up front, with clearer B2B hierarchy.','The manufacturing page leads with concrete profile information, documented product coverage and practical next steps for procurement teams.',`
@@ -48,7 +48,7 @@ page('/capabilities.html','Capabilities & products','Manufacturing profile, mate
     <h2>Machinery and manufacturing context</h2>
     <p>The supplied company profile states 10 fully automatic machines, 35 HP three-phase power supply and manufacturing of disposable paper cups in Bengaluru.</p>
     <ul class="bullet-list">
-      <li>Product range includes plain, branded / printed, multicolour and ripple paper cups.</li>
+      <li>Current product range includes hot and cold beverage cups, takeaway cups and ice cream paper cups.</li>
       <li>Printed and custom work is available on enquiry.</li>
       <li>Factory land area and operational profile are presented from the 2024 company profile.</li>
     </ul>
@@ -62,7 +62,7 @@ page('/capabilities.html','Capabilities & products','Manufacturing profile, mate
   </div>
   <div class="process-steps">
     <article><span>01</span><div><h3>Materials</h3><p>LDPE-coated paper is referenced in the product profile. Size-specific GSM values range across the published cup categories.</p></div></article>
-    <article><span>02</span><div><h3>Product coverage</h3><p>Plain, printed, multicolour and ripple variants are shown with sizes on the product pages, while custom printing is handled on enquiry.</p></div></article>
+    <article><span>02</span><div><h3>Product coverage</h3><p>Current sizes are shown on the product catalogue; 2024 specifications are retained separately as historical references.</p></div></article>
     <article><span>03</span><div><h3>Capacity and lead discussion</h3><p>Production capacity, order quantities, artwork handling, lead times and testing expectations should be confirmed directly on a project-specific quotation.</p></div></article>
     <article><span>04</span><div><h3>Business documents</h3><p>Registrations and supporting certificates are separated into quality and certificate pages for faster buyer review.</p></div></article>
   </div>
@@ -154,7 +154,7 @@ page('/facility.html','About Yashica and its facility','Facility overview, refre
   ${link('/certificates.html','View the certificate library →','textlink')}
 </section>`,'facility-exterior');
 
-page('/resources.html','Download product specifications','Download a curated Yashica paper cup specification guide for procurement review.','Resources','Technical information to take with you.','A compact product and capability guide based on the supplied company profile.',`<div class="grid two">${card('Product specification guide','<p>Capacity-by-capacity GSM, paper materials and historical manufacturing metrics. Prepared from the September 2024 profile.</p><a class="btn" href="/resources/yashica-product-guide.pdf" download>Download PDF</a>')}${card('Artwork and order requirements','<p>Prepare the required cup type, size, quantity, logo/artwork, delivery location and required date. Request printing and material guidance before final approval.</p>'+quote())}${card('Compliance documents','<p>Use the dedicated certificates page to review the supplied registration and supplier-reference files.</p>'+link('/certificates.html','Open certificate library →','textlink'))}</div>`,'sample-ripple');
+page('/resources.html','Download product specifications','Download a curated Yashica paper cup specification guide for procurement review.','Resources','Technical information to take with you.','A historical product and capability guide based on the September 2024 company profile. Confirm current sizes and specifications on enquiry.',`<div class="grid two">${card('Product specification guide','<p>Capacity-by-capacity GSM, paper materials and historical manufacturing metrics. Prepared from the September 2024 profile.</p><a class="btn" href="/resources/yashica-product-guide.pdf" download>Download PDF</a>')}${card('Artwork and order requirements','<p>Prepare the required cup type, size, quantity, logo/artwork, delivery location and required date. Request printing and material guidance before final approval.</p>'+quote())}${card('Compliance documents','<p>Use the dedicated certificates page to review the supplied registration and supplier-reference files.</p>'+link('/certificates.html','Open certificate library →','textlink'))}</div>`,'sample-ripple');
 
 page('/contact.html','Contact and request a quote','Contact Yashica Paper Products in Bengaluru for wholesale paper cups and custom printing.','Contact & RFQ','Let’s make your next cup.','Share your product specification and required quantity; the team can confirm pricing, availability and lead times.',`<div class="grid two">${card('Request a quote','<p>Use the secure quotation form for your cup type, capacity, quantity and delivery location. If online artwork upload is unavailable, attach the artwork in a separate email. Response times are confirmed by the team.</p>'+quote())}${card('Direct contact',`<p><a href="tel:${company.phone}">+91 98440 23317</a><br><a href="tel:${company.office}">+91 88675 99367</a><br><a href="mailto:${company.email}">${company.email}</a></p><p>${esc(company.address)}</p>${link(company.map,'Get directions →','textlink')}`)}</div>`,'facility-exterior');
 

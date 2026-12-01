@@ -104,3 +104,93 @@ export const questions = [
   ['What are the material specifications?', 'The product pages specify LDPE-coated paper with size-specific GSM ranges. Ripple cups have a 170 GSM corrugated outer paper and an 180–230 GSM inner layer.'],
   ['Are these cups biodegradable?', 'The profile includes general environmental language, but the detailed product pages specify LDPE coating. Compostability and recyclability are not certified by the supplied profile.'],
 ];
+
+
+const currentVariant = (ml, style = '', key = '') => ({
+  id: key ? key + '-' + ml : String(ml),
+  ml,
+  label: ml + ' ml' + (style ? ' · ' + style : '')
+});
+
+const takeawaySizes = [
+  110, 150, 200, 250, 300, 350
+];
+
+export const currentProducts = [
+  {
+    id: 'hot-cold',
+    name: 'Hot & Cold Beverage Cups',
+    category: 'Beverages',
+
+    description:
+      'Paper cups for hot and cold beverages, including long-profile cups.',
+
+    sizeSummary:
+      '80 · 90 · 110 · 150 · 200 · 250 · 300 ml',
+
+    hint: 'Long cups: 70 · 90 · 110 ml',
+
+    variants: [
+      ...[70, 90, 110].map(
+        ml => currentVariant(ml, 'Long', 'long')
+      ),
+
+      ...[80, 90, 110, 150, 200, 250, 300].map(
+        ml => currentVariant(ml)
+      )
+    ]
+  },
+
+  {
+    id: 'takeaway',
+    name: 'Takeaway Cups',
+    category: 'Takeaway',
+
+    description:
+      'Double wall paper cups and rippled paper cups.',
+
+    sizeSummary:
+      '110 · 150 · 200 · 250 · 300 · 350 ml',
+
+    hint: 'Double wall · Rippled paper cups',
+
+    variants: [
+      ...takeawaySizes.map(
+        ml => currentVariant(
+          ml, 'Double wall', 'double-wall'
+        )
+      ),
+
+      ...takeawaySizes.map(
+        ml => currentVariant(
+          ml, 'Rippled', 'ripple'
+        )
+      )
+    ]
+  },
+
+  {
+    id: 'ice-cream',
+    name: 'Ice Cream Paper Cups',
+    category: 'Ice cream',
+
+    description:
+      'Paper cups for serving ice cream.',
+
+    sizeSummary: '50 · 100 · 150 · 200 ml',
+
+    hint: '',
+
+    variants: [50, 100, 150, 200].map(
+      ml => currentVariant(ml)
+    )
+  }
+
+].map(p => ({
+  ...p,
+  sizes: [
+    ...new Set(
+      p.variants.map(v => String(v.ml))
+    )
+  ]
+}));

@@ -1,6 +1,7 @@
 import {useState,useRef,useEffect} from 'react';
 import {ArrowRight,ArrowUpRight,Check,Mail,Phone,MapPin} from 'lucide-react';
-import {company,products} from './data.js';
+import {company,products,currentProducts} from './data.js';
+const quoteProducts = [...currentProducts,...products];
 import {validateEnquiry,createEmail} from './enquiry.js';
 
 const uploadEnabled=import.meta.env.VITE_RFQ_UPLOAD_ENABLED==='true';
@@ -42,11 +43,11 @@ function Turnstile({onToken,resetRef}){
 export default function Enquiry({requested,onPrivacy}){
   const form=useRef(null),resetCaptcha=useRef(null);
   const [category,setCategory]=useState(''),[attachmentStatus,setAttachmentStatus]=useState('');
-  const chosen=products.find(p=>p.id===category);
+  const chosen=quoteProducts.find(p=>p.id===category);
   const [errors,setErrors]=useState({}),[token,setToken]=useState(''),[busy,setBusy]=useState(false),
     [sent,setSent]=useState(null),[notice,setNotice]=useState(''),[draft,setDraft]=useState(null),[copy,setCopy]=useState('');
   useEffect(()=>{if(requested && form.current){
-    setCategory(products.find(p=>p.name===requested.name)?.id||'');
+    setCategory(quoteProducts.find(p=>p.name===requested.name)?.id||'');
     form.current.elements.message.value=requested.configuration||`I would like a quote for ${requested.name.toLowerCase()}.`;
     setDraft(null);setSent(null);form.current.elements.message.focus({preventScroll:true});
   }},[requested]);
@@ -111,7 +112,25 @@ export default function Enquiry({requested,onPrivacy}){
       <div className="field-row">{[['name','Your name',80,'name'],['company','Company (optional)',100,'organization']].map(([n,l,max,ac])=><label key={n}>{l}
         <input name={n} maxLength={max} autoComplete={ac} required={n==='name'} aria-invalid={!!errors[n]} aria-describedby={errors[n]?n+'-error':undefined}/>{error(n)}</label>)}</div>
       <label>Email address<input type="email" name="email" maxLength="160" required autoComplete="email" aria-invalid={!!errors.email} aria-describedby={errors.email?'email-error':undefined}/>{error('email')}</label>
-      <div className="rfq-fields"><div className="field-row"><label>Product category<select name="rfqCategory" value={category} onChange={e=>setCategory(e.target.value)}><option value="">Select if known</option>{products.map(p=><option value={p.id} key={p.id}>{p.name}</option>)}</select></label><label>Cup capacity<select name="rfqSize" key={category} disabled={!chosen}><option value="">Select if known</option>{chosen?.variants.map(v=><option key={v.id} value={v.id}>{v.label}</option>)}</select></label></div><div className="field-row"><label>Quantity (cups)<input name="rfqQuantity" type="text" inputMode="numeric" maxLength={18} placeholder="e.g. 10000"/></label><label>Delivery location<input name="rfqDelivery" maxLength={80} placeholder="City / PIN code"/></label></div><label>Phone (optional)<input name="rfqPhone" type="tel" maxLength={25} autoComplete="tel"/></label></div>
+      <div className="rfq-fields"><div className="field-row"><label>Product category<select name="rfqCategory" value={category} onChange={e=>setCategory(e.target.value)}><option value="">Select if known</option><optgroup label="Current product range">
+
+    {currentProducts.map(p => (
+      <option value={p.id} key={p.id}>
+        {p.name}
+      </option>
+    ))}
+
+  </optgroup>
+
+  <optgroup label="2024 reference styles (confirm availability)">
+
+    {products.map(p => (
+      <option value={p.id} key={p.id}>
+        {p.name}
+      </option>
+    ))}
+
+  </optgroup></select></label><label>Cup capacity<select name="rfqSize" key={category} disabled={!chosen}><option value="">Select if known</option>{chosen?.variants.map(v=><option key={v.id} value={v.id}>{v.label}</option>)}</select></label></div><div className="field-row"><label>Quantity (cups)<input name="rfqQuantity" type="text" inputMode="numeric" maxLength={18} placeholder="e.g. 10000"/></label><label>Delivery location<input name="rfqDelivery" maxLength={80} placeholder="City / PIN code"/></label></div><label>Phone (optional)<input name="rfqPhone" type="tel" maxLength={25} autoComplete="tel"/></label></div>
       <label>Additional requirements<textarea name="message" rows="4" maxLength="550" placeholder="Print artwork, material, special requirements…" aria-invalid={!!errors.message} aria-describedby={errors.message?'message-error':undefined}/>{error('message')}</label>
       <div className="rfq-attachment">{uploadEnabled?<><label>Artwork or specification (optional)<input type="file" name="attachment" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"/></label><p>One PDF, PNG or JPG up to 2 MB. The file is scanned and saved privately only after your enquiry is saved. Do not include ID documents or sensitive personal information.</p></>:<><strong>Have artwork or drawings?</strong><p>Prepare an email draft below, then attach the file in your email app. Online attachments are not enabled yet.</p></>}</div>
       <label className="form-honeypot" aria-hidden="true">Leave this field empty<input name="website" tabIndex={-1} autoComplete="off"/></label>
